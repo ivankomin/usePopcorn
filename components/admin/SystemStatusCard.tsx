@@ -90,26 +90,28 @@ export function SystemStatusCard({
           )}
         </div>
 
-        <div className="shrink-0 flex items-center gap-3">
-          <Button
-            type="button"
-            size="sm"
-            onClick={handleToggleState}
-            disabled={isUpdating}
-            className="text-xs font-medium"
-          >
-            {isUpdating ? (
-              <RefreshCw className="w-3.5 h-3.5 animate-spin mr-1.5" />
-            ) : isFree ? (
-              <Lock className="w-3.5 h-3.5 mr-1.5 text-amber-400" />
-            ) : (
-              <Unlock className="w-3.5 h-3.5 mr-1.5 text-brand-lime" />
-            )}
-            {isFree
-              ? "Simulate Sync Lock (Set Updating)"
-              : "Unlock System (Set Free)"}
-          </Button>
-        </div>
+        {process.env.NODE_ENV === "development" && (
+          <div className="shrink-0 flex items-center gap-3">
+            <Button
+              type="button"
+              size="sm"
+              onClick={handleToggleState}
+              disabled={isUpdating}
+              className="text-xs font-medium"
+            >
+              {isUpdating ? (
+                <RefreshCw className="w-3.5 h-3.5 animate-spin mr-1.5" />
+              ) : isFree ? (
+                <Lock className="w-3.5 h-3.5 mr-1.5 text-amber-400" />
+              ) : (
+                <Unlock className="w-3.5 h-3.5 mr-1.5 text-brand-lime" />
+              )}
+              {isFree
+                ? "Simulate Sync Lock (Set Updating)"
+                : "Unlock System (Set Free)"}
+            </Button>
+          </div>
+        )}
       </div>
 
       {feedback && (

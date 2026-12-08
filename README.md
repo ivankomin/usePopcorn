@@ -100,9 +100,13 @@ cp .env.example .env.local
 | `NEXT_PUBLIC_SUPABASE_URL` | Yes | Client & Server | Your Supabase project URL |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Yes | Client & Server | Your Supabase publishable/anon key |
 | `SUPABASE_SERVICE_ROLE_KEY` | Yes | Server & Scripts only | Service-role key for admin operations, logging, and seeding |
+| `NEXT_PUBLIC_SITE_URL` | Optional | Server | Base URL for auth & password-recovery redirect links (defaults to request origin / `http://localhost:3000`) |
+| `BREVO_API_KEY` | For auth emails | Server only | Brevo API key for sending password-recovery / transactional emails |
+| `BREVO_SENDER_EMAIL` | For auth emails | Server only | Verified Brevo sender email address |
+| `BREVO_SENDER_NAME` | Optional | Server only | Sender display name for transactional emails (defaults to `usePopcorn`) |
 | `TMDB_ACCESS_TOKEN` | Seeding only | Scripts only | TMDB v4 Read Access Token for offline catalog ingestion |
 
-> **Security**: Never expose `SUPABASE_SERVICE_ROLE_KEY` or `TMDB_ACCESS_TOKEN` to client components or commit `.env.local`.
+> **Security**: Never expose `SUPABASE_SERVICE_ROLE_KEY`, `BREVO_API_KEY`, or `TMDB_ACCESS_TOKEN` to client components or commit `.env.local`.
 
 ### 3. Run the development server
 
@@ -127,7 +131,7 @@ docker build \
 docker run --rm -p 3000:3000 --env-file .env.local usepopcorn
 ```
 
-Then open [http://localhost:3000](http://localhost:3000) in your browser. Server-only secrets such as `SUPABASE_SERVICE_ROLE_KEY` are provided only at container runtime via `--env-file` and are never baked into image layers.
+Then open [http://localhost:3000](http://localhost:3000) in your browser. Server-only secrets such as `SUPABASE_SERVICE_ROLE_KEY` and `BREVO_API_KEY` are provided only at container runtime via `--env-file` and are never baked into image layers (`TMDB_ACCESS_TOKEN` is not required by the container).
 
 ---
 

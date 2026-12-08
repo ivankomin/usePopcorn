@@ -60,6 +60,8 @@
 ├── scripts/                 # Offline TMDB seeding, weekly sync, review seeding, admin bootstrap
 ├── types/                   # Auto-generated Supabase types (database.types.ts) and domain types (media.ts)
 ├── .github/workflows/       # Weekly TMDB release sync GitHub Actions workflow
+├── Dockerfile               # Multi-stage production Docker image (Next.js standalone)
+├── .dockerignore            # Docker build context exclusions
 ├── proxy.ts                 # Next.js session refresh & blocked-user enforcement proxy
 └── .env.example             # Environment variable template
 ```
@@ -109,6 +111,23 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### 4. Run locally with Docker (optional)
+
+You can also build and run the production container locally using the included multi-stage `Dockerfile`:
+
+```bash
+# Build the image (pass only public client-side Supabase variables at build time)
+docker build \
+  --build-arg NEXT_PUBLIC_SUPABASE_URL="https://your-project-ref.supabase.co" \
+  --build-arg NEXT_PUBLIC_SUPABASE_ANON_KEY="your-supabase-anon-key" \
+  -t usepopcorn .
+
+# Run the container (inject runtime environment variables from .env.local)
+docker run --rm -p 3000:3000 --env-file .env.local usepopcorn
+```
+
+Then open [http://localhost:3000](http://localhost:3000) in your browser. Server-only secrets such as `SUPABASE_SERVICE_ROLE_KEY` are provided only at container runtime via `--env-file` and are never baked into image layers.
 
 ---
 

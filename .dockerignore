@@ -1,0 +1,43 @@
+# Dependencies & build output
+node_modules
+.next
+out
+coverage
+*.tsbuildinfo
+
+# Environment files & secrets (never include in Docker build context)
+.env
+.env.*
+!.env.example
+
+# Version control & editor/agent metadata
+.git
+.gitignore
+.github
+.vscode
+.idea
+.agents
+
+# Documentation, coursework & offline seeding scripts
+docs
+scripts
+README.md
+AGENTS.md
+
+# Tests & linting configs
+__tests__
+**/*.test.ts
+**/*.test.tsx
+**/*.spec.ts
+**/*.spec.tsx
+jest.config.ts
+jest.setup.ts
+eslint.config.mjs
+
+# Logs & OS junk
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.log
+.DS_Store
+Thumbs.db
